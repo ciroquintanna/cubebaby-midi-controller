@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Volume CubeBaby (Web MIDI)</title>
+    <style>
+        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+        .controle { margin-top: 30px; border: 1px solid #ccc; padding: 20px; border-radius: 8px; }
+        input[type="range"] { width: 300px; }
+        #valor-volume { font-size: 1.5em; font-weight: bold; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <h1>Controle MIDI CubeBaby</h1>
+
+    <div class="controle">
+        <label for="fader-volume-cubebaby">Volume Principal (0-127):</label>
+        
+        <input 
+            type="range" 
+            id="fader-volume-cubebaby" 
+            min="0" 
+            max="127" 
+            value="64" 
+            oninput="document.getElementById('valor-volume').innerText = this.value"
+        >
+
+        <div id="valor-volume">64</div>
+    </div>
+    
+    <p>Certifique-se de que seu dispositivo CubeBaby está conectado e o SysEx está ativado no navegador.</p>
+
+    <script src="midi_control.js"></script> 
+
+</body>
+</html>
